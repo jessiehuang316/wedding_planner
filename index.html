@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>我们的婚礼 · 备婚管家</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════
+   DARK — 深色奢华
+══════════════════════════════ */
+[data-theme="dark"] {
+  --bg:        #0e0b08;
+  --bg2:       #161209;
+  --bg3:       #1e1710;
+  --card:      #1a1510;
+  --card2:     #221c13;
+  --nav-bg:    rgba(14,11,8,0.93);
+  --accent:    #c9a96e;
+  --accent2:   #e8c98a;
+  --accent3:   #a07840;
+  --accent-bg: rgba(201,169,110,0.12);
+  --accent-bg2:rgba(201,169,110,0.22);
+  --rose:      #c47b7b;
+  --rose2:     #e8a0a0;
+  --text:      #f0e8d8;
+  --text2:     #b8a888;
+  --text3:     #7a6d58;
+  --border:    rgba(201,169,110,0.15);
+  --border2:   rgba(201,169,110,0.32);
+  --green:     #7aaa6a;
+  --green2:    #4a7a3a;
+  --blue:      #6a8aaa;
+  --tag-f-bg:  rgba(196,123,123,0.18);
+  --tag-f-c:   #e8a0a0;
+  --tag-m-bg:  rgba(106,138,170,0.18);
+  --tag-m-c:   #9ab8d0;
+  --tag-b-bg:  rgba(201,169,110,0.15);
+  --tag-b-c:   #c9a96e;
+  --done-cb:   #4a7a3a;
+  --done-cb2:  #7aaa6a;
+  --danger:    #aa4444;
+  --shadow:    rgba(0,0,0,0.0);
+
+}
+
+/* ══════════════════════════════
+   LIGHT — 米白甜蜜粉
+══════════════════════════════ */
+[data-theme="light"] {
+  --bg:        #f9f6f2;
+  --bg2:       #f9f6f2;
+  --bg3:       #f9f6f2;
+  --card:      #ffffff;
+  --card2:     #fff8fb;
+  --nav-bg:    rgba(249,246,242,0.97);
+  --accent:    #d4607e;
+  --accent2:   #b8415e;
+  --accent3:   #e07898;
+  --accent-bg: rgba(212,96,126,0.08);
+  --accent-bg2:rgba(212,96,126,0.16);
+  --rose:      #d4607e;
+  --rose2:     #b8415e;
+  --text:      #2a1a22;
+  --text2:     #6b4858;
+  --text3:     #a8889a;
+  --border:    rgba(212,96,126,0.22);
+  --border2:   rgba(212,96,126,0.45);
+  --green:     #4a9060;
+  --green2:    #2a7040;
+  --blue:      #5878a8;
+  --tag-f-bg:  rgba(212,96,126,0.10);
+  --tag-f-c:   #b8415e;
+  --tag-m-bg:  rgba(88,120,168,0.10);
+  --tag-m-c:   #3858a0;
+  --tag-b-bg:  rgba(212,96,126,0.08);
+  --tag-b-c:   #c0507a;
+  --done-cb:   #2a7040;
+  --done-cb2:  #4a9060;
+  --danger:    #c03030;
+  --shadow:    rgba(212,96,126,0.08);
+
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Noto Sans SC', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: background .4s, color .4s;
+}
+/* noise removed */
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; gap: 0;
+  padding: 0 1.5rem; height: 54px;
+  background: var(--nav-bg);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(14px);
+  transition: background .4s, border-color .4s;
+}
+.nav-brand {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 15px; color: var(--accent);
+  letter-spacing: .1em; margin-right: auto;
+}
+.nav-links { display: flex; gap: 2px; }
+.nav-links a {
+  font-size: 12px; color: var(--text2); text-decoration: none;
+  padding: 5px 10px; border-radius: 6px; transition: all .2s;
+}
+.nav-links a:hover { color: var(--accent); background: var(--accent-bg); }
+
+/* Theme toggle */
+.theme-toggle {
+  display: flex; align-items: center; gap: 0;
+  background: var(--card); border: 1px solid var(--border2);
+  border-radius: 20px; padding: 3px; margin-left: 12px;
+  transition: all .3s;
+}
+.theme-btn {
+  font-size: 11px; padding: 4px 10px; border-radius: 16px;
+  border: none; cursor: pointer;
+  background: transparent; color: var(--text3);
+  font-family: 'Noto Sans SC', sans-serif;
+  transition: all .25s; white-space: nowrap;
+}
+.theme-btn.active {
+  background: var(--accent); color: #fff;
+}
+
+/* ── SECTIONS ── */
+section {
+  position: relative; z-index: 1;
+  padding: 90px 1.5rem 70px;
+  max-width: 860px; margin: 0 auto;
+}
+.sec-label {
+  font-size: 10px; letter-spacing: .22em;
+  color: var(--accent3); text-transform: uppercase; margin-bottom: 6px;
+}
+.sec-title {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 26px; font-weight: 400;
+  color: var(--text); margin-bottom: 1.8rem; letter-spacing: .04em;
+}
+.divider {
+  width: 48px; height: 1px; margin-bottom: 1.8rem;
+  background: linear-gradient(90deg, transparent, var(--accent3), transparent);
+}
+
+/* ═══ S1 COUNTDOWN ═══ */
+#s1 { text-align: center; padding-top: 110px; }
+.cd-names { display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 2rem; }
+.cd-name-input {
+  background: transparent; border: none;
+  border-bottom: 1px solid var(--border2);
+  color: var(--text); font-family: 'Noto Serif SC', serif;
+  font-size: 20px; text-align: center;
+  padding: 4px 8px; outline: none; width: 110px; transition: border-color .2s;
+}
+.cd-name-input:focus { border-color: var(--accent); }
+.cd-heart { font-size: 18px; color: var(--rose); animation: pulse 2s ease-in-out infinite; }
+@keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.18)} }
+.cd-date-row { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 2.5rem; flex-wrap: wrap; }
+.cd-date-row label { font-size: 12px; color: var(--text3); }
+.cd-date-row input[type="date"] {
+  background: var(--card); border: 1px solid var(--border2);
+  color: var(--accent2); font-family: 'Noto Sans SC', sans-serif;
+  font-size: 13px; padding: 7px 12px; border-radius: 8px; outline: none;
+}
+.cd-blocks { display: flex; justify-content: center; gap: 10px; margin-bottom: 2rem; flex-wrap: wrap; }
+.cd-block {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 12px; padding: 18px 22px; min-width: 95px;
+  position: relative; overflow: hidden; transition: background .4s, border-color .4s;
+}
+[data-theme="dark"] .cd-block::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(201,169,110,0.06) 0%, transparent 60%);
+}
+[data-theme="light"] .cd-block::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(201,107,138,0.06) 0%, transparent 60%);
+}
+.cd-num {
+  font-family: 'Noto Serif SC', serif; font-size: 38px; font-weight: 300;
+  color: var(--accent2); line-height: 1; display: block;
+}
+.cd-unit { font-size: 11px; color: var(--text3); letter-spacing: .1em; margin-top: 5px; display: block; }
+.cd-msg { font-size: 12px; color: var(--text2); letter-spacing: .08em; }
+
+/* ═══ S2 CHECKLIST ═══ */
+.s2-topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.2rem; flex-wrap: wrap; gap: 8px; }
+.budget-cards { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 1.8rem; }
+.bc {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 10px; padding: 12px 18px; flex: 1; min-width: 110px;
+  transition: background .4s, border-color .4s;
+}
+.bc-label { font-size: 10px; color: var(--text3); letter-spacing: .06em; margin-bottom: 3px; }
+.bc-val { font-family: 'Noto Serif SC', serif; font-size: 18px; color: var(--accent2); }
+
+/* Add phase / task buttons */
+.add-phase-btn {
+  font-size: 12px; padding: 7px 16px;
+  background: var(--accent-bg); border: 1px solid var(--border2);
+  color: var(--accent); border-radius: 8px; cursor: pointer;
+  font-family: 'Noto Sans SC', sans-serif; transition: all .2s;
+}
+.add-phase-btn:hover { background: var(--accent-bg2); }
+
+.phase-group { margin-bottom: 10px; }
+
+.phase-header {
+  display: flex; align-items: center; gap: 8px;
+  padding: 12px 16px;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 10px; cursor: pointer;
+  transition: background .2s; user-select: none; position: relative;
+}
+.phase-header:hover { background: var(--card2); }
+.phase-header.open { border-bottom-left-radius: 0; border-bottom-right-radius: 0; border-bottom-color: transparent; }
+.ph-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+.ph-title-wrap { flex: 1; display: flex; align-items: center; gap: 6px; min-width: 0; }
+.ph-title-display { font-size: 13px; font-weight: 500; color: var(--text); }
+.ph-title-input {
+  font-size: 13px; font-weight: 500; color: var(--text);
+  background: transparent; border: none;
+  border-bottom: 1px dashed var(--border2);
+  outline: none; flex: 1; min-width: 80px;
+  font-family: 'Noto Sans SC', sans-serif;
+}
+.ph-edit-btn {
+  font-size: 10px; padding: 2px 7px; border-radius: 4px;
+  border: 1px solid var(--border); background: transparent;
+  color: var(--text3); cursor: pointer; transition: all .15s; opacity: 0;
+}
+.phase-header:hover .ph-edit-btn { opacity: 1; }
+.ph-edit-btn:hover { color: var(--accent); border-color: var(--accent3); }
+
+.ph-date {
+  font-size: 11px; color: var(--text3);
+  font-family: 'Noto Sans SC', sans-serif; text-align: right;
+  pointer-events: none; user-select: none;
+}
+.ph-budget-badge { font-size: 11px; color: var(--accent); min-width: 40px; text-align: right; }
+.ph-chevron { font-size: 11px; color: var(--text3); transition: transform .25s; margin-left: 4px; }
+.phase-header.open .ph-chevron { transform: rotate(180deg); }
+.ph-del-btn {
+  font-size: 13px; background: transparent; border: none;
+  color: var(--text3); cursor: pointer; padding: 2px 4px;
+  transition: color .15s; opacity: 0;
+}
+.phase-header:hover .ph-del-btn { opacity: 1; }
+.ph-del-btn:hover { color: var(--danger); }
+
+.phase-body {
+  display: none; padding: 4px 0 0;
+  background: var(--bg3); border: 1px solid var(--border);
+  border-top: none; border-bottom-left-radius: 10px; border-bottom-right-radius: 10px;
+  transition: background .4s;
+}
+.phase-body.open { display: block; }
+
+/* Task item */
+.task-item {
+  border-bottom: 1px solid var(--border);
+  overflow: hidden; transition: opacity .2s;
+}
+.task-item:last-child { border-bottom: none; }
+.task-item.done-item { opacity: .42; }
+
+.task-main {
+  display: flex; align-items: flex-start; gap: 8px;
+  padding: 10px 14px;
+}
+.task-cb {
+  width: 15px; height: 15px; border-radius: 4px;
+  border: 1.5px solid var(--text3); flex-shrink: 0; margin-top: 2px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: all .15s;
+}
+.task-item.done-item .task-cb { background: var(--done-cb); border-color: var(--done-cb2); }
+.ck { display: none; }
+.task-item.done-item .ck { display: block; }
+
+.task-body { flex: 1; min-width: 0; }
+.task-name-row { display: flex; align-items: center; gap: 6px; }
+.task-name-display {
+  font-size: 13px; color: var(--text); line-height: 1.4; cursor: pointer;
+  flex: 1;
+}
+.task-item.done-item .task-name-display { text-decoration: line-through; color: var(--text3); }
+.task-name-input {
+  font-size: 13px; color: var(--text); background: transparent;
+  border: none; border-bottom: 1px dashed var(--border2);
+  outline: none; flex: 1; font-family: 'Noto Sans SC', sans-serif;
+  display: none;
+}
+.task-name-input.editing { display: block; }
+.task-name-display.editing { display: none; }
+
+.task-tags { display: flex; gap: 4px; margin-top: 4px; flex-wrap: wrap; }
+.tag { font-size: 10px; padding: 2px 6px; border-radius: 8px; cursor: pointer; }
+.tag-f { background: var(--tag-f-bg); color: var(--tag-f-c); }
+.tag-m { background: var(--tag-m-bg); color: var(--tag-m-c); }
+.tag-both { background: var(--tag-b-bg); color: var(--tag-b-c); }
+.tag-urgent { background: rgba(180,60,60,0.2); color: #e08080; }
+
+.task-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; margin-top: 1px; }
+.budget-wrap { display: flex; align-items: center; gap: 3px; }
+.budget-prefix { font-size: 11px; color: var(--text3); }
+.budget-input {
+  background: transparent; border: none; border-bottom: 1px solid var(--border);
+  color: var(--accent); font-size: 12px; width: 70px; text-align: right;
+  padding: 2px 3px; outline: none; font-family: 'Noto Sans SC', sans-serif;
+  transition: border-color .2s;
+}
+.budget-input:focus { border-color: var(--accent2); }
+.budget-input::placeholder { color: var(--text3); }
+
+.task-menu-btn {
+  background: transparent; border: none; color: var(--text3);
+  font-size: 13px; cursor: pointer; padding: 2px 5px;
+  border-radius: 4px; transition: all .15s; opacity: 0;
+}
+.task-main:hover .task-menu-btn { opacity: 1; }
+.task-menu-btn:hover { color: var(--accent); background: var(--accent-bg); }
+
+.task-del-btn {
+  background: transparent; border: none; color: var(--text3);
+  font-size: 13px; cursor: pointer; padding: 2px 4px;
+  transition: color .15s; opacity: 0;
+}
+.task-main:hover .task-del-btn { opacity: 1; }
+.task-del-btn:hover { color: var(--danger); }
+
+/* Detail panel */
+.task-detail { display: none; padding: 0 14px 12px 37px; }
+.task-detail.open { display: block; }
+.detail-tabs { display: flex; gap: 5px; margin-bottom: 8px; }
+.detail-tab {
+  font-size: 11px; padding: 3px 9px; border-radius: 5px;
+  border: 1px solid var(--border); background: transparent; color: var(--text3);
+  cursor: pointer; transition: all .15s; font-family: 'Noto Sans SC', sans-serif;
+}
+.detail-tab.active { background: var(--accent-bg); color: var(--accent); border-color: var(--border2); }
+.detail-content { display: none; }
+.detail-content.active { display: block; }
+.detail-list { list-style: none; }
+.detail-list li {
+  font-size: 12px; color: var(--text2); padding: 3px 0 3px 12px;
+  border-bottom: 1px solid rgba(128,80,80,0.06);
+  line-height: 1.6; position: relative;
+}
+.detail-list li::before { content: '·'; position: absolute; left: 0; color: var(--accent3); }
+.detail-list li:last-child { border-bottom: none; }
+.detail-edit-area {
+  width: 100%; min-height: 80px; resize: vertical;
+  background: var(--card); border: 1px solid var(--border);
+  color: var(--text); font-family: 'Noto Sans SC', sans-serif; font-size: 12px;
+  padding: 8px 10px; border-radius: 6px; outline: none; line-height: 1.7;
+  transition: border-color .2s; display: none;
+}
+.detail-edit-area.open { display: block; }
+.detail-edit-area:focus { border-color: var(--accent3); }
+.detail-edit-row { display: flex; gap: 6px; margin-top: 6px; }
+.detail-save-btn {
+  font-size: 11px; padding: 4px 12px; border-radius: 5px;
+  background: var(--accent-bg); border: 1px solid var(--border2);
+  color: var(--accent); cursor: pointer; font-family: 'Noto Sans SC', sans-serif;
+  transition: all .15s;
+}
+.detail-save-btn:hover { background: var(--accent-bg2); }
+.detail-cancel-btn {
+  font-size: 11px; padding: 4px 10px; border-radius: 5px;
+  background: transparent; border: 1px solid var(--border);
+  color: var(--text3); cursor: pointer; font-family: 'Noto Sans SC', sans-serif;
+}
+
+/* Add task row */
+.add-task-row {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 14px;
+  border-top: 1px solid var(--border);
+}
+.add-task-input {
+  background: transparent; border: none; border-bottom: 1px dashed var(--border);
+  color: var(--text2); font-family: 'Noto Sans SC', sans-serif;
+  font-size: 12px; padding: 3px 4px; outline: none; flex: 1;
+  transition: border-color .2s;
+}
+.add-task-input:focus { border-color: var(--accent3); color: var(--text); }
+.add-task-btn {
+  font-size: 11px; padding: 4px 12px; border-radius: 5px;
+  background: var(--accent-bg); border: 1px solid var(--border2);
+  color: var(--accent); cursor: pointer; white-space: nowrap;
+  font-family: 'Noto Sans SC', sans-serif; transition: all .15s;
+}
+.add-task-btn:hover { background: var(--accent-bg2); }
+
+/* ═══ S3 GUESTS ═══ */
+.guest-stats { display: grid; grid-template-columns: repeat(auto-fit,minmax(110px,1fr)); gap: 8px; margin-bottom: 1.8rem; }
+.gstat { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; text-align: center; transition: background .4s; }
+.gstat-n { font-family: 'Noto Serif SC', serif; font-size: 24px; color: var(--accent2); }
+.gstat-l { font-size: 10px; color: var(--text3); margin-top: 3px; }
+.add-group-btn { font-size: 12px; padding: 7px 14px; background: var(--accent-bg); border: 1px solid var(--border2); color: var(--accent); border-radius: 8px; cursor: pointer; font-family: 'Noto Sans SC', sans-serif; margin-bottom: 1rem; transition: all .2s; }
+.add-group-btn:hover { background: var(--accent-bg2); }
+.guest-groups { display: grid; gap: 8px; }
+.guest-group { background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; transition: background .4s; }
+.gg-header { display: flex; align-items: center; gap: 8px; padding: 11px 14px; cursor: pointer; background: var(--card2); }
+.gg-color { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+.gg-name { font-size: 13px; font-weight: 500; color: var(--text); flex: 1; }
+.gg-count { font-size: 13px; color: var(--accent); font-family: 'Noto Serif SC', serif; }
+.gg-chev { font-size: 10px; color: var(--text3); transition: transform .2s; margin-left: 6px; }
+.gg-header.open .gg-chev { transform: rotate(180deg); }
+.gg-body { display: none; padding: 10px 14px; }
+.gg-body.open { display: block; }
+.guest-row { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid rgba(128,80,80,0.07); }
+.guest-row:last-child { border-bottom: none; }
+.gr-name-in { background: transparent; border: none; border-bottom: 1px solid var(--border); color: var(--text); font-family: 'Noto Sans SC', sans-serif; font-size: 13px; padding: 2px 4px; outline: none; width: 120px; transition: border-color .2s; }
+.gr-name-in:focus { border-color: var(--accent3); }
+.gr-ctrl { display: flex; align-items: center; gap: 5px; margin-left: auto; }
+.gr-ctrl button { width: 21px; height: 21px; border-radius: 50%; border: 1px solid var(--border2); background: var(--bg3); color: var(--text2); font-size: 13px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all .15s; }
+.gr-ctrl button:hover { background: var(--accent-bg); color: var(--accent); border-color: var(--accent3); }
+.gr-ctrl span { font-size: 13px; min-width: 18px; text-align: center; color: var(--text); }
+.gr-del { background: transparent; border: none; color: var(--text3); font-size: 13px; cursor: pointer; padding: 2px 3px; transition: color .15s; }
+.gr-del:hover { color: var(--danger); }
+.add-guest-row { display: flex; align-items: center; gap: 8px; padding: 8px 0 0; border-top: 1px solid var(--border); margin-top: 4px; }
+.add-guest-in { background: transparent; border: none; border-bottom: 1px dashed var(--border); color: var(--text2); font-family: 'Noto Sans SC', sans-serif; font-size: 12px; padding: 2px 4px; outline: none; flex: 1; transition: border-color .2s; }
+.add-guest-in:focus { border-color: var(--accent3); color: var(--text); }
+.add-guest-btn { font-size: 11px; padding: 4px 10px; border-radius: 5px; border: 1px solid var(--border2); background: var(--accent-bg); color: var(--accent); cursor: pointer; font-family: 'Noto Sans SC', sans-serif; white-space: nowrap; transition: all .15s; }
+.add-guest-btn:hover { background: var(--accent-bg2); }
+
+/* ═══ S4 GIFTS ═══ */
+.gift-summary { display: grid; grid-template-columns: repeat(auto-fit,minmax(120px,1fr)); gap: 8px; margin-bottom: 1.8rem; }
+.gift-stat { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; text-align: center; transition: background .4s; }
+.gs-n { font-family: 'Noto Serif SC', serif; font-size: 20px; color: var(--accent2); }
+.gs-l { font-size: 10px; color: var(--text3); margin-top: 3px; }
+.gift-form { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 1.4rem; }
+.gift-form input, .gift-form select { background: var(--card); border: 1px solid var(--border); color: var(--text); font-family: 'Noto Sans SC', sans-serif; font-size: 12px; padding: 7px 10px; border-radius: 7px; outline: none; transition: border-color .2s, background .4s; }
+.gift-form input:focus, .gift-form select:focus { border-color: var(--accent3); }
+.gift-form input[placeholder="姓名"] { width: 100px; }
+.gift-form input[placeholder="金额"] { width: 100px; }
+.gift-form select { width: 96px; }
+.gift-form input[placeholder="备注"] { flex: 1; min-width: 80px; }
+.gift-add-btn { background: var(--accent-bg); border: 1px solid var(--border2); color: var(--accent); font-family: 'Noto Sans SC', sans-serif; font-size: 12px; padding: 7px 16px; border-radius: 7px; cursor: pointer; transition: all .2s; white-space: nowrap; }
+.gift-add-btn:hover { background: var(--accent-bg2); }
+.gift-list { display: grid; gap: 6px; margin-bottom: 1.5rem; }
+.gift-row { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: var(--card); border: 1px solid var(--border); border-radius: 8px; animation: fadeUp .2s ease; transition: background .4s; }
+@keyframes fadeUp { from{opacity:0;transform:translateY(5px)} to{opacity:1;transform:none} }
+.gr-avatar { width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 500; flex-shrink: 0; }
+.gr-info { flex: 1; }
+.gr-person { font-size: 13px; color: var(--text); }
+.gr-meta { font-size: 11px; color: var(--text3); margin-top: 2px; }
+.gr-amount { font-family: 'Noto Serif SC', serif; font-size: 15px; color: var(--accent2); }
+.gr-del-btn { background: transparent; border: none; color: var(--text3); font-size: 13px; cursor: pointer; padding: 3px; transition: color .15s; }
+.gr-del-btn:hover { color: var(--danger); }
+.gift-chart-wrap { margin-top: .5rem; }
+.gift-chart-label { font-size: 11px; color: var(--text3); margin-bottom: 10px; }
+.gift-bars { display: grid; gap: 7px; }
+.gift-bar-row { display: flex; align-items: center; gap: 8px; }
+.gbl { font-size: 11px; color: var(--text2); width: 58px; text-align: right; flex-shrink: 0; }
+.gbt { flex: 1; height: 5px; background: var(--bg3); border-radius: 3px; overflow: hidden; }
+.gbf { height: 100%; border-radius: 3px; transition: width .45s ease; }
+.gbv { font-size: 11px; color: var(--text3); width: 58px; }
+
+/* ── scrollbar ── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+
+/* ════ LIGHT THEME OVERRIDES ════
+   Pure #f9f6f2 bg, white cards, vivid pink borders
+═══════════════════════════════ */
+[data-theme="light"] .cd-block,
+[data-theme="light"] .bc,
+[data-theme="light"] .gstat,
+[data-theme="light"] .gift-stat { background:#ffffff; border-color:rgba(212,96,126,0.30); box-shadow:0 1px 8px rgba(212,96,126,0.07); }
+
+[data-theme="light"] .phase-header { background:#fff8fb; border-color:rgba(212,96,126,0.28); box-shadow:0 1px 6px rgba(212,96,126,0.06); }
+[data-theme="light"] .phase-header:hover { background:#fff0f5; }
+[data-theme="light"] .phase-body { background:#ffffff; border-color:rgba(212,96,126,0.20); }
+[data-theme="light"] .task-item { background:#ffffff; border-bottom-color:rgba(212,96,126,0.12); }
+[data-theme="light"] .guest-group { background:#ffffff; border-color:rgba(212,96,126,0.28); box-shadow:0 1px 6px rgba(212,96,126,0.06); }
+[data-theme="light"] .gg-header { background:#fff8fb; }
+[data-theme="light"] .gift-row { background:#ffffff; border-color:rgba(212,96,126,0.24); box-shadow:0 1px 5px rgba(212,96,126,0.05); }
+
+[data-theme="light"] .cd-block::before { background:linear-gradient(135deg,rgba(212,96,126,0.05) 0%,transparent 55%); }
+[data-theme="light"] .cd-num { color:#b83060; }
+[data-theme="light"] .sec-title { color:#2a1a22; }
+[data-theme="light"] .sec-label { color:#d4607e; letter-spacing:.22em; }
+[data-theme="light"] .divider { background:linear-gradient(90deg,transparent,#d4607e,transparent); }
+[data-theme="light"] .cd-heart { color:#d4607e; }
+[data-theme="light"] .bc-val { color:#b83060; }
+[data-theme="light"] .gstat-n { color:#b83060; }
+[data-theme="light"] .gs-n { color:#b83060; }
+[data-theme="light"] .gr-amount { color:#b83060; }
+[data-theme="light"] .ph-budget-badge { color:#b83060; }
+[data-theme="light"] .gg-count { color:#b83060; }
+[data-theme="light"] .phase-budget { color:#b83060; }
+
+[data-theme="light"] .nav-brand { color:#b83060; }
+[data-theme="light"] .nav-links a { color:#6b4858; }
+[data-theme="light"] .nav-links a:hover { color:#b83060; background:rgba(212,96,126,0.08); }
+[data-theme="light"] .theme-toggle { border-color:rgba(212,96,126,0.40); background:#fff; }
+[data-theme="light"] .theme-btn.active { background:#d4607e; color:#fff; }
+[data-theme="light"] .theme-btn { color:#a8889a; }
+
+[data-theme="light"] .cd-name-input { color:#2a1a22; border-bottom-color:rgba(212,96,126,0.35); }
+[data-theme="light"] .cd-name-input:focus { border-color:#d4607e; }
+[data-theme="light"] .cd-date-row input[type="date"] { background:#fff; border-color:rgba(212,96,126,0.38); color:#b83060; }
+[data-theme="light"] .cd-date-row input[type="date"]:focus { border-color:#d4607e; }
+
+[data-theme="light"] .task-cb { border-color:rgba(212,96,126,0.42); }
+[data-theme="light"] .task-name-input { border-bottom-color:rgba(212,96,126,0.38); }
+[data-theme="light"] .budget-input { border-bottom-color:rgba(212,96,126,0.30); color:#b83060; }
+[data-theme="light"] .budget-input:focus { border-color:#d4607e; }
+[data-theme="light"] .add-task-input { border-bottom-color:rgba(212,96,126,0.28); }
+[data-theme="light"] .add-task-input:focus { border-color:#d4607e; color:#2a1a22; }
+[data-theme="light"] .ph-title-input { border-bottom-color:rgba(212,96,126,0.38); }
+[data-theme="light"] .detail-edit-area { background:#fff; border-color:rgba(212,96,126,0.28); }
+[data-theme="light"] .detail-edit-area:focus { border-color:#d4607e; }
+
+[data-theme="light"] .add-task-btn,
+[data-theme="light"] .add-guest-btn,
+[data-theme="light"] .add-phase-btn,
+[data-theme="light"] .add-group-btn,
+[data-theme="light"] .gift-add-btn,
+[data-theme="light"] .detail-save-btn { border-color:rgba(212,96,126,0.45); background:rgba(212,96,126,0.08); color:#b83060; }
+[data-theme="light"] .add-task-btn:hover,
+[data-theme="light"] .add-guest-btn:hover,
+[data-theme="light"] .add-phase-btn:hover,
+[data-theme="light"] .add-group-btn:hover,
+[data-theme="light"] .gift-add-btn:hover,
+[data-theme="light"] .detail-save-btn:hover { background:rgba(212,96,126,0.16); }
+[data-theme="light"] .detail-cancel-btn { border-color:rgba(212,96,126,0.25); color:#a8889a; }
+
+[data-theme="light"] .ph-edit-btn { border-color:rgba(212,96,126,0.28); color:#a8889a; }
+[data-theme="light"] .ph-edit-btn:hover { color:#b83060; border-color:rgba(212,96,126,0.50); }
+[data-theme="light"] .task-menu-btn:hover { color:#b83060; background:rgba(212,96,126,0.08); }
+[data-theme="light"] .detail-tab { border-color:rgba(212,96,126,0.22); color:#a8889a; }
+[data-theme="light"] .detail-tab.active { background:rgba(212,96,126,0.10); color:#b83060; border-color:rgba(212,96,126,0.42); }
+
+[data-theme="light"] .gr-name-in { border-bottom-color:rgba(212,96,126,0.28); }
+[data-theme="light"] .gr-name-in:focus { border-color:#d4607e; }
+[data-theme="light"] .gr-ctrl button { background:#fff; border-color:rgba(212,96,126,0.30); color:#6b4858; }
+[data-theme="light"] .gr-ctrl button:hover { background:rgba(212,96,126,0.10); color:#b83060; border-color:rgba(212,96,126,0.50); }
+[data-theme="light"] .add-guest-in { border-bottom-color:rgba(212,96,126,0.28); }
+[data-theme="light"] .add-guest-in:focus { border-color:#d4607e; color:#2a1a22; }
+[data-theme="light"] .add-guest-row { border-top-color:rgba(212,96,126,0.18); }
+[data-theme="light"] .guest-row { border-bottom-color:rgba(212,96,126,0.10); }
+
+[data-theme="light"] .gift-form input,
+[data-theme="light"] .gift-form select { background:#fff; border-color:rgba(212,96,126,0.30); }
+[data-theme="light"] .gift-form input:focus,
+[data-theme="light"] .gift-form select:focus { border-color:#d4607e; box-shadow:0 0 0 2px rgba(212,96,126,0.10); }
+
+[data-theme="light"] .gbt { background:#f0e8ee; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">囍 备婚管家</div>
+  <div class="nav-links">
+    <a href="#s1">倒计时</a>
+    <a href="#s2">清单</a>
+    <a href="#s3">宾客</a>
+    <a href="#s4">礼金</a>
+  </div>
+  <div class="theme-toggle">
+    <button class="theme-btn active" id="btn-dark" onclick="setTheme('dark')">✦ 深色奢华</button>
+    <button class="theme-btn" id="btn-light" onclick="setTheme('light')">✿ 甜蜜粉</button>
+  </div>
+</nav>
+
+<!-- ═══ S1 COUNTDOWN ═══ -->
+<section id="s1">
+  <div class="sec-label">Section 01</div>
+  <div class="sec-title" style="text-align:center">婚礼倒计时</div>
+  <div class="cd-names">
+    <input class="cd-name-input" id="bride" value="新娘" placeholder="新娘">
+    <span class="cd-heart">♥</span>
+    <input class="cd-name-input" id="groom" value="新郎" placeholder="新郎">
+  </div>
+  <div class="cd-date-row">
+    <label>婚礼日期</label>
+    <input type="date" id="wdate" value="2026-10-02">
+  </div>
+  <div class="cd-blocks">
+    <div class="cd-block"><span class="cd-num" id="cdd">--</span><span class="cd-unit">天</span></div>
+    <div class="cd-block"><span class="cd-num" id="cdh">--</span><span class="cd-unit">小时</span></div>
+    <div class="cd-block"><span class="cd-num" id="cdm">--</span><span class="cd-unit">分钟</span></div>
+    <div class="cd-block"><span class="cd-num" id="cds">--</span><span class="cd-unit">秒</span></div>
+  </div>
+  <div class="cd-msg" id="cdmsg"></div>
+</section>
+
+<!-- ═══ S2 CHECKLIST ═══ -->
+<section id="s2">
+  <div class="sec-label">Section 02</div>
+  <div class="sec-title">备婚事项清单</div>
+  <div class="divider"></div>
+
+  <div class="budget-cards">
+    <div class="bc"><div class="bc-label">预算合计</div><div class="bc-val">¥ <span id="b-total">0</span></div></div>
+    <div class="bc"><div class="bc-label">完成进度</div><div class="bc-val"><span id="t-done">0</span> / <span id="t-all">0</span></div></div>
+    <div class="bc"><div class="bc-label">完成率</div><div class="bc-val" style="color:var(--green)"><span id="t-pct">0</span>%</div></div>
+  </div>
+
+  <div id="phases-wrap"></div>
+
+  <button class="add-phase-btn" onclick="addPhase()" style="margin-top:8px">＋ 添加阶段</button>
+</section>
+
+<!-- ═══ S3 GUESTS ═══ -->
+<section id="s3">
+  <div class="sec-label">Section 03</div>
+  <div class="sec-title">宾客统计</div>
+  <div class="divider"></div>
+  <div class="guest-stats">
+    <div class="gstat"><div class="gstat-n" id="gt">0</div><div class="gstat-l">宾客总人数</div></div>
+    <div class="gstat"><div class="gstat-n" id="gtab">0</div><div class="gstat-l">预计桌数</div></div>
+    <div class="gstat"><div class="gstat-n" id="gcandy">0</div><div class="gstat-l">喜糖盒（×1.5）</div></div>
+    <div class="gstat"><div class="gstat-n" id="ginv">0</div><div class="gstat-l">需寄请帖</div></div>
+  </div>
+  <button class="add-group-btn" onclick="addGuestGroup()">＋ 添加分组</button>
+  <div class="guest-groups" id="gg-wrap"></div>
+</section>
+
+<!-- ═══ S4 GIFTS ═══ -->
+<section id="s4">
+  <div class="sec-label">Section 04</div>
+  <div class="sec-title">礼金记录</div>
+  <div class="divider"></div>
+  <div class="gift-summary">
+    <div class="gift-stat"><div class="gs-n">¥<span id="gft">0</span></div><div class="gs-l">礼金总额</div></div>
+    <div class="gift-stat"><div class="gs-n"><span id="gfc">0</span></div><div class="gs-l">登记人数</div></div>
+    <div class="gift-stat"><div class="gs-n">¥<span id="gfa">0</span></div><div class="gs-l">人均礼金</div></div>
+    <div class="gift-stat"><div class="gs-n">¥<span id="gfm">0</span></div><div class="gs-l">最高礼金</div></div>
+  </div>
+  <div class="gift-form">
+    <input id="gfname" placeholder="姓名" type="text">
+    <input id="gfamt" placeholder="金额" type="number" min="0">
+    <select id="gfrel">
+      <option>女方亲戚</option><option>男方亲戚</option>
+      <option>女方朋友</option><option>男方朋友</option>
+      <option>同事</option><option>其他</option>
+    </select>
+    <input id="gfnote" placeholder="备注" type="text">
+    <button class="gift-add-btn" onclick="addGift()">登记礼金</button>
+  </div>
+  <div class="gift-list" id="gift-list"></div>
+  <div id="gift-chart" style="display:none">
+    <div class="gift-chart-label">各来源礼金分布</div>
+    <div class="gift-bars" id="gift-bars"></div>
+  </div>
+</section>
+
+<script>
+// ═══════════════════════════
+//  THEME
+// ═══════════════════════════
+function setTheme(t) {
+  document.documentElement.setAttribute('data-theme', t);
+  document.getElementById('btn-dark').classList.toggle('active', t==='dark');
+  document.getElementById('btn-light').classList.toggle('active', t==='light');
+  localStorage.setItem('wd_theme', t);
+}
+(function(){ const t = localStorage.getItem('wd_theme')||'dark'; setTheme(t); })();
+
+// ═══════════════════════════
+//  COUNTDOWN
+// ═══════════════════════════
+function tick() {
+  const d = new Date(document.getElementById('wdate').value + 'T10:00:00');
+  const diff = d - Date.now();
+  const bride = document.getElementById('bride').value || '新娘';
+  const groom = document.getElementById('groom').value || '新郎';
+  if (diff <= 0) {
+    ['cdd','cdh','cdm','cds'].forEach((id,i)=>document.getElementById(id).textContent='0');
+    document.getElementById('cdmsg').textContent = `${bride} & ${groom} 婚礼快乐 ♥`;
+    return;
+  }
+  const day = Math.floor(diff/864e5);
+  const hr  = Math.floor((diff%864e5)/36e5);
+  const mn  = Math.floor((diff%36e5)/6e4);
+  const sc  = Math.floor((diff%6e4)/1e3);
+  document.getElementById('cdd').textContent = day;
+  document.getElementById('cdh').textContent = String(hr).padStart(2,'0');
+  document.getElementById('cdm').textContent = String(mn).padStart(2,'0');
+  document.getElementById('cds').textContent = String(sc).padStart(2,'0');
+  document.getElementById('cdmsg').textContent = `${bride} ♥ ${groom} · 距婚礼还有 ${day} 天`;
+}
+setInterval(tick, 1000); tick();
+document.getElementById('wdate').addEventListener('change', tick);
+document.getElementById('bride').addEventListener('input', tick);
+document.getElementById('groom').addEventListener('input', tick);
+
+// ═══════════════════════════
+//  CHECKLIST DATA
+// ═══════════════════════════
+const DEFAULT_PHASES = [
+  { id:'p1', title:'立即开始', date:'提前6个月+', color:'#c47b7b', tasks:[
+    { id:'t1', name:'找婚庆公司', tags:['both'], budget:0,
+      female:['确定喜欢的风格（中式/西式/轻奢）','小红书搜集参考图册','沟通色系、主题、甜品台、签到台等细节'],
+      male:['谈合同前确认所有细节','了解四大金刚配置','确认定金比例和退款条款'],
+      both:['婚博会、小红书、大众点评对比','与婚庆保持高频沟通不嫌麻烦'] },
+    { id:'t2', name:'预约婚纱照机构', tags:['f','both'], budget:0,
+      female:['看客片而非样片','确认精修数量、底片归属、格式','准备拍摄参考PPT'],
+      male:['确认礼服套餐是否包含','拍摄当天全程陪同'],
+      both:['确认改期费用、重拍条件','检查合同再签字'] },
+    { id:'t3', name:'购买三金+钻戒+对戒', tags:['f','m'], budget:0,
+      female:['提前网上选好款式再去实体店','告知男友风格偏好'],
+      male:['提前告知预算范围','陪同购买，保留凭证'],
+      both:['提前6个月开始看，旺季可能断货','对戒尺码提前量好'] },
+    { id:'t4', name:'找四大金刚（主持/跟妆/跟摄/跟拍）', tags:['f','m'], budget:0,
+      female:['跟妆先试妆再最终确认','沟通妆容偏好，提供参考图'],
+      male:['主持人见面沟通时男生也参与','确认档期后尽快交定金'],
+      both:['主持人须面聊爱情故事、婚礼禁忌、特殊环节'] }
+  ]},
+  { id:'p2', title:'5月劳动节 · 回泗阳', date:'5月初', color:'#c9a96e', tasks:[
+    { id:'t5', name:'新娘试妆', tags:['f'], budget:0,
+      female:['素颜到场，提前护肤保湿','告知妆容偏好，不满意可更换'],
+      male:['陪同前往，给予鼓励和反馈'],
+      both:['拍下满意妆容留存，作为婚礼当天参考'] },
+    { id:'t6', name:'试穿所有婚礼服装', tags:['f','m'], budget:0,
+      female:['晨袍/出门纱/秀禾/主纱/敬酒服逐一试穿拍照','配套鞋子：红色/白色高跟鞋、坡跟鞋各一双'],
+      male:['西装或中式礼服试穿确认尺寸'],
+      both:['父母服装提前带他们去选，尊重意见'] }
+  ]},
+  { id:'p3', title:'6月 · 苏州婚纱照', date:'6月', color:'#7aaa6a', tasks:[
+    { id:'t7', name:'拍摄前一天：踩点+确认场景', tags:['f','m'], budget:0,
+      female:['再次试穿所有服装确认搭配','现场踩点确认拍摄顺序'],
+      male:['参与场景选择，确认次日行程'],
+      both:['提前订好住宿，靠近拍摄地点'] },
+    { id:'t8', name:'6月14日：正式拍摄', tags:['f','m'], budget:0,
+      female:['提前2-3小时到店化妆','携带：胸贴/美瞳/驱蚊水/便携风扇/零食'],
+      male:['备好烟花棒（如有夜景）/充电宝/饮水'],
+      both:['拍摄前两天多敷面膜，早睡不熬夜'] }
+  ]},
+  { id:'p4', title:'3个月前', date:'提前3个月', color:'#6a8aaa', tasks:[
+    { id:'t9', name:'订婚车', tags:['m','both'], budget:0,
+      female:['确认婚车数量和颜色，顺带定手捧花胸花'],
+      male:['通常6或8辆，头车档次高，后面同品牌颜色','若朋友有好车可借'],
+      both:['婚车装饰与婚礼主题色协调'] },
+    { id:'t10', name:'确认伴郎伴娘人选', tags:['both'], budget:0,
+      female:['人数相等，通常找未婚朋友','提前组群沟通接亲游戏'],
+      male:['提前告知伴郎当天分工'],
+      both:['提前准备伴郎伴娘红包或伴手礼'] }
+  ]},
+  { id:'p5', title:'2个月前', date:'提前2个月', color:'#9a7aaa', tasks:[
+    { id:'t11', name:'准备服装（自己+父母）', tags:['f','m'], budget:0,
+      female:['确定买还是租，量好尺寸','晨袍/出门纱/秀禾/主纱/敬酒服'],
+      male:['带父母去选西装/Polo/旗袍，尊重意见'],
+      both:['婚纱店一般有配套租/定制套餐'] },
+    { id:'t12', name:'挑选婚礼歌单', tags:['both'], budget:0,
+      female:['收集喜欢的婚礼音乐，发给主持人'],
+      male:['和新娘一起挑选有纪念意义的歌曲'],
+      both:['歌单需覆盖：暖场、出场、戒指、誓词、退场等所有环节','尽量挑选轻音乐或外文歌曲'] }
+  ]},
+  { id:'p6', title:'1个月前', date:'提前1个月', color:'#aa8a6a', tasks:[
+    { id:'t13', name:'选定烟酒', tags:['m','both'], budget:0,
+      female:['参与品牌选择，符合本地习俗'],
+      male:['每桌约1白+1红+5啤+2饮料，按桌数×1.5备','白酒：五粮液/习酒/红花郎；红酒：张裕解百纳等'],
+      both:['酒店一般赠送啤酒，确认是否限量','提前确认未拆封是否可退货'] },
+    { id:'t14', name:'准备请柬+喜糖+红包', tags:['both'], budget:0,
+      female:['提前整理宾客名单，提前两周发','电子请柬：婚贝、婚礼纪'],
+      male:['准备改口红包、伴郎伴娘红包、接亲红包','提前换好新钞，各种面值都备些'],
+      both:['喜糖按桌数×1.5准备，另备散糖放迎宾处和家里'] },
+    { id:'t15', name:'准备婚礼誓词', tags:['f','m'], budget:0,
+      female:['说真心话，不套模板，最好能脱稿','可不要让新郎提前看到'],
+      male:['真情实感最动人，提前多练几遍'],
+      both:['提前写好，婚礼当天会很紧张'] }
+  ]},
+  { id:'p7', title:'2周前', date:'提前2周', color:'#6aaa88', tasks:[
+    { id:'t16', name:'形象管理', tags:['f','m'], budget:0,
+      female:['发型发色确认，刘海不要剪太短','注意饮食早睡，多敷面膜','提前3-5天做美甲，款式颜色不要太夸张'],
+      male:['婚礼前1-2周理发','保持皮肤状态，充足睡眠'],
+      both:['保持好状态是对婚礼最好的准备'] },
+    { id:'t17', name:'安排帮忙人员+婚房布置', tags:['both'], budget:0,
+      female:['婚房布置：大红四件套、喜字窗花、气球鲜花','准备道具：红色敬茶杯2套、手扎礼炮'],
+      male:['安排好所有帮忙人员分工：迎宾/礼金登记/婚车/接亲/收付款等'],
+      both:['安排外地宾客住宿交通','所有帮忙亲友准备烟或红包'] }
+  ]},
+  { id:'p8', title:'婚礼当天', date:'2026年10月2日', color:'#c9a96e', tasks:[
+    { id:'t18', name:'接亲流程', tags:['f','m'], budget:0,
+      female:['早起化妆，叫姐妹拍晨袍照','多和父母拍照留回忆'],
+      male:['提前踩好接亲路线，把握好时间'],
+      both:['接亲气氛适当，别变成婚闹'] },
+    { id:'t19', name:'婚礼仪式', tags:['both'], budget:0,
+      female:['照顾好宾客和双方长辈','敬酒时白酒换白水，别喝多了'],
+      male:['多照顾老婆感受，在亲友前多维护她'],
+      both:['婚礼结束后收拾物品，核对礼金账本'] }
+  ]}
+];
+
+let phases = JSON.parse(localStorage.getItem('wd_phases2') || 'null') || DEFAULT_PHASES;
+let taskDone = JSON.parse(localStorage.getItem('wd_tdone2') || '{}');
+let taskBudget = JSON.parse(localStorage.getItem('wd_tbudget2') || '{}');
+
+function savePhases() { localStorage.setItem('wd_phases2', JSON.stringify(phases)); }
+function saveTaskMeta() {
+  localStorage.setItem('wd_tdone2', JSON.stringify(taskDone));
+  localStorage.setItem('wd_tbudget2', JSON.stringify(taskBudget));
+}
+
+function uid() { return 'id' + Date.now() + Math.random().toString(36).slice(2,6); }
+
+// ─── render all phases ───
+function renderPhases() {
+  const wrap = document.getElementById('phases-wrap');
+  wrap.innerHTML = '';
+  phases.forEach(ph => {
+    const el = buildPhaseEl(ph);
+    wrap.appendChild(el);
+  });
+  updateTaskStats();
+}
+
+function buildPhaseEl(ph) {
+  const pg = document.createElement('div');
+  pg.className = 'phase-group';
+  pg.id = 'pg-' + ph.id;
+
+  // header
+  const hdr = document.createElement('div');
+  hdr.className = 'phase-header';
+  hdr.id = 'ph-' + ph.id;
+  hdr.innerHTML = `
+    <span class="ph-dot" style="background:${ph.color}"></span>
+    <div class="ph-title-wrap">
+      <span class="ph-title-display">${ph.title}</span>
+      <input class="ph-title-input" value="${ph.title}" style="display:none" onblur="savePhaseTitle('${ph.id}',this)">
+    </div>
+    <button class="ph-edit-btn" onclick="event.stopPropagation();togglePhaseEdit('${ph.id}')">编辑</button>
+    <span class="ph-date">${ph.date}</span>
+    <span class="ph-budget-badge" id="phb-${ph.id}"></span>
+    <span class="ph-chevron">▼</span>
+    <button class="ph-del-btn" onclick="event.stopPropagation();delPhase('${ph.id}')" title="删除阶段">✕</button>`;
+
+  const body = document.createElement('div');
+  body.className = 'phase-body';
+  body.id = 'pb-' + ph.id;
+
+  ph.tasks.forEach(task => {
+    body.appendChild(buildTaskEl(ph.id, task));
+  });
+
+  // add task row
+  const addRow = document.createElement('div');
+  addRow.className = 'add-task-row';
+  addRow.innerHTML = `
+    <input class="add-task-input" id="ati-${ph.id}" placeholder="输入新任务名称…" onkeydown="if(event.key==='Enter')addTask('${ph.id}')">
+    <button class="add-task-btn" onclick="addTask('${ph.id}')">＋ 添加子任务</button>`;
+  body.appendChild(addRow);
+
+  hdr.onclick = (e) => {
+    if(e.target.classList.contains('ph-del-btn') || e.target.classList.contains('ph-edit-btn')) return;
+    hdr.classList.toggle('open');
+    body.classList.toggle('open');
+  };
+
+  pg.appendChild(hdr);
+  pg.appendChild(body);
+  updatePhaseBudgetBadge(ph);
+  return pg;
+}
+
+function buildTaskEl(phId, task) {
+  const isDone = !!taskDone[task.id];
+  const bval = taskBudget[task.id] || '';
+
+  const tagsHtml = (task.tags||[]).map(t => {
+    if(t==='f') return `<span class="tag tag-f">女生</span>`;
+    if(t==='m') return `<span class="tag tag-m">男生</span>`;
+    if(t==='both') return `<span class="tag tag-both">双方</span>`;
+    return '';
+  }).join('');
+
+  const item = document.createElement('div');
+  item.className = 'task-item' + (isDone ? ' done-item' : '');
+  item.id = 'ti-' + task.id;
+
+  item.innerHTML = `
+    <div class="task-main">
+      <div class="task-cb" onclick="toggleTask('${task.id}','${phId}')">
+        <svg class="ck" width="9" height="9" viewBox="0 0 9 9" fill="none">
+          <polyline points="1,4.5 3.5,7 8,1.5" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="task-body">
+        <div class="task-name-row">
+          <span class="task-name-display" ondblclick="startEditName('${task.id}')">${task.name}</span>
+          <input class="task-name-input" value="${task.name}"
+            onblur="saveTaskName('${task.id}','${phId}',this)"
+            onkeydown="if(event.key==='Enter')this.blur()">
+        </div>
+        <div class="task-tags">${tagsHtml}</div>
+      </div>
+      <div class="task-right">
+        <div class="budget-wrap">
+          <span class="budget-prefix">¥</span>
+          <input class="budget-input" type="number" placeholder="预算" value="${bval}"
+            oninput="setBudget('${task.id}','${phId}',this.value)"
+            onclick="event.stopPropagation()">
+        </div>
+        <button class="task-menu-btn" onclick="toggleDetail('${task.id}')">注意 ▾</button>
+        <button class="task-del-btn" onclick="delTask('${task.id}','${phId}')" title="删除">✕</button>
+      </div>
+    </div>
+    <div class="task-detail" id="td-${task.id}">
+      <div class="detail-tabs">
+        <button class="detail-tab active" onclick="switchTab('${task.id}','f',this)">女生</button>
+        <button class="detail-tab" onclick="switchTab('${task.id}','m',this)">男生</button>
+        <button class="detail-tab" onclick="switchTab('${task.id}','b',this)">双方</button>
+      </div>
+      ${['f','m','b'].map(tab => `
+        <div class="detail-content${tab==='f'?' active':''}" id="dc-${task.id}-${tab}">
+          <ul class="detail-list" id="dl-${task.id}-${tab}">
+            ${(task[tab==='b'?'both':tab==='f'?'female':'male']||[]).map(i=>`<li>${i}</li>`).join('')}
+          </ul>
+          <textarea class="detail-edit-area" id="dea-${task.id}-${tab}" placeholder="每行一条注意事项…"
+            rows="4">${(task[tab==='b'?'both':tab==='f'?'female':'male']||[]).join('\n')}</textarea>
+          <div class="detail-edit-row">
+            <button class="detail-save-btn" onclick="saveNotes('${task.id}','${phId}','${tab}')">保存</button>
+            <button class="detail-cancel-btn" onclick="cancelNotes('${task.id}','${tab}')">取消</button>
+            <button class="detail-save-btn" style="margin-left:auto" onclick="editNotes('${task.id}','${tab}')">编辑注意事项</button>
+          </div>
+        </div>`).join('')}
+    </div>`;
+  return item;
+}
+
+// ─── Phase editing ───
+function togglePhaseEdit(phId) {
+  const hdr = document.getElementById('ph-' + phId);
+  const disp = hdr.querySelector('.ph-title-display');
+  const inp = hdr.querySelector('.ph-title-input');
+  const isEditing = inp.style.display !== 'none';
+  disp.style.display = isEditing ? '' : 'none';
+  inp.style.display = isEditing ? 'none' : '';
+  if(!isEditing) { inp.focus(); inp.select(); }
+}
+
+function savePhaseTitle(phId, input) {
+  const ph = phases.find(p=>p.id===phId);
+  if(!ph) return;
+  ph.title = input.value || ph.title;
+  savePhases();
+  const hdr = document.getElementById('ph-' + phId);
+  hdr.querySelector('.ph-title-display').textContent = ph.title;
+  hdr.querySelector('.ph-title-display').style.display = '';
+  input.style.display = 'none';
+}
+
+
+
+function delPhase(phId) {
+  if(!confirm('确认删除此阶段及其所有任务？')) return;
+  phases = phases.filter(p=>p.id!==phId);
+  savePhases();
+  const el = document.getElementById('pg-' + phId);
+  if(el) el.remove();
+  updateTaskStats();
+}
+
+function addPhase() {
+  const title = prompt('请输入阶段名称：');
+  if(!title) return;
+  const colors = ['#c47b7b','#c9a96e','#7aaa6a','#6a8aaa','#9a7aaa','#aa8a6a','#6aaa88'];
+  const ph = { id: uid(), title, date:'', color: colors[phases.length % colors.length], tasks:[] };
+  phases.push(ph);
+  savePhases();
+  const el = buildPhaseEl(ph);
+  document.getElementById('phases-wrap').appendChild(el);
+  updateTaskStats();
+}
+
+// ─── Task editing ───
+function startEditName(taskId) {
+  const ti = document.getElementById('ti-' + taskId);
+  const disp = ti.querySelector('.task-name-display');
+  const inp = ti.querySelector('.task-name-input');
+  disp.classList.add('editing');
+  inp.classList.add('editing');
+  inp.focus(); inp.select();
+}
+
+function saveTaskName(taskId, phId, input) {
+  const ph = phases.find(p=>p.id===phId); if(!ph) return;
+  const task = ph.tasks.find(t=>t.id===taskId); if(!task) return;
+  task.name = input.value || task.name;
+  savePhases();
+  const ti = document.getElementById('ti-' + taskId);
+  const disp = ti.querySelector('.task-name-display');
+  disp.textContent = task.name;
+  disp.classList.remove('editing');
+  input.classList.remove('editing');
+}
+
+function addTask(phId) {
+  const inp = document.getElementById('ati-' + phId);
+  const name = inp.value.trim();
+  if(!name) return;
+  const ph = phases.find(p=>p.id===phId); if(!ph) return;
+  const task = { id: uid(), name, tags:['both'], budget:0, female:[], male:[], both:[] };
+  ph.tasks.push(task);
+  savePhases();
+  inp.value = '';
+  // insert before add-task-row
+  const body = document.getElementById('pb-' + phId);
+  const addRow = body.querySelector('.add-task-row');
+  const el = buildTaskEl(phId, task);
+  body.insertBefore(el, addRow);
+  updateTaskStats();
+}
+
+function delTask(taskId, phId) {
+  const ph = phases.find(p=>p.id===phId); if(!ph) return;
+  ph.tasks = ph.tasks.filter(t=>t.id!==taskId);
+  savePhases();
+  const el = document.getElementById('ti-' + taskId);
+  if(el) el.remove();
+  updatePhaseBudgetBadge(ph);
+  updateTaskStats();
+}
+
+function toggleTask(taskId, phId) {
+  taskDone[taskId] = !taskDone[taskId];
+  saveTaskMeta();
+  const el = document.getElementById('ti-' + taskId);
+  el.classList.toggle('done-item', !!taskDone[taskId]);
+  updateTaskStats();
+}
+
+function setBudget(taskId, phId, val) {
+  taskBudget[taskId] = val ? parseFloat(val) : 0;
+  saveTaskMeta();
+  const ph = phases.find(p=>p.id===phId);
+  if(ph) updatePhaseBudgetBadge(ph);
+  updateTaskStats();
+}
+
+function updatePhaseBudgetBadge(ph) {
+  const total = ph.tasks.reduce((s,t)=>s+(taskBudget[t.id]||0),0);
+  const el = document.getElementById('phb-' + ph.id);
+  if(el) el.textContent = total > 0 ? `¥${total.toLocaleString()}` : '';
+}
+
+function updateTaskStats() {
+  const all = phases.flatMap(p=>p.tasks);
+  const done = all.filter(t=>taskDone[t.id]).length;
+  const total = all.length;
+  const budget = all.reduce((s,t)=>s+(taskBudget[t.id]||0),0);
+  document.getElementById('b-total').textContent = budget.toLocaleString();
+  document.getElementById('t-done').textContent = done;
+  document.getElementById('t-all').textContent = total;
+  document.getElementById('t-pct').textContent = total ? Math.round(done/total*100) : 0;
+}
+
+function toggleDetail(taskId) {
+  const d = document.getElementById('td-' + taskId);
+  d.classList.toggle('open');
+}
+
+function switchTab(taskId, tab, btn) {
+  btn.closest('.detail-tabs').querySelectorAll('.detail-tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  ['f','m','b'].forEach(t => {
+    const c = document.getElementById(`dc-${taskId}-${t}`);
+    if(c) c.classList.toggle('active', t===tab);
+  });
+}
+
+function editNotes(taskId, tab) {
+  const list = document.getElementById(`dl-${taskId}-${tab}`);
+  const area = document.getElementById(`dea-${taskId}-${tab}`);
+  list.style.display = 'none';
+  area.classList.add('open');
+}
+
+function cancelNotes(taskId, tab) {
+  const list = document.getElementById(`dl-${taskId}-${tab}`);
+  const area = document.getElementById(`dea-${taskId}-${tab}`);
+  list.style.display = '';
+  area.classList.remove('open');
+}
+
+function saveNotes(taskId, phId, tab) {
+  const area = document.getElementById(`dea-${taskId}-${tab}`);
+  const lines = area.value.split('\n').map(l=>l.trim()).filter(Boolean);
+  const ph = phases.find(p=>p.id===phId); if(!ph) return;
+  const task = ph.tasks.find(t=>t.id===taskId); if(!task) return;
+  const key = tab==='f'?'female':tab==='m'?'male':'both';
+  task[key] = lines;
+  savePhases();
+  const list = document.getElementById(`dl-${taskId}-${tab}`);
+  list.innerHTML = lines.map(l=>`<li>${l}</li>`).join('');
+  cancelNotes(taskId, tab);
+}
+
+renderPhases();
+
+// ═══════════════════════════
+//  GUESTS
+// ═══════════════════════════
+let guestData = JSON.parse(localStorage.getItem('wd_guests2') || 'null') || [
+  { id:'g1', name:'女方亲戚', color:'#c47b7b', members:[] },
+  { id:'g2', name:'男方亲戚', color:'#6a8aaa', members:[] },
+  { id:'g3', name:'女方朋友/同事', color:'#7aaa6a', members:[] },
+  { id:'g4', name:'男方朋友/同事', color:'#9a7aaa', members:[] },
+];
+function saveGuests() { localStorage.setItem('wd_guests2', JSON.stringify(guestData)); }
+
+function renderGuests() {
+  const wrap = document.getElementById('gg-wrap');
+  wrap.innerHTML = '';
+  guestData.forEach(g => wrap.appendChild(buildGroupEl(g)));
+  updateGuestStats();
+}
+
+function buildGroupEl(group) {
+  const el = document.createElement('div');
+  el.className = 'guest-group';
+  el.id = 'gg-' + group.id;
+  const total = group.members.reduce((s,m)=>s+m.count,0);
+  el.innerHTML = `
+    <div class="gg-header" id="ggh-${group.id}">
+      <span class="gg-color" style="background:${group.color}"></span>
+      <span class="gg-name">${group.name}</span>
+      <span class="gg-count">${total} 人</span>
+      <span class="gg-chev">▼</span>
+    </div>
+    <div class="gg-body" id="ggb-${group.id}">
+      <div id="gm-${group.id}"></div>
+      <div class="add-guest-row">
+        <input class="add-guest-in" id="gai-${group.id}" placeholder="添加家庭 / 姓名…" onkeydown="if(event.key==='Enter')addMember('${group.id}')">
+        <button class="add-guest-btn" onclick="addMember('${group.id}')">添加</button>
+      </div>
+    </div>`;
+  el.querySelector('#ggh-' + group.id).onclick = () => {
+    el.querySelector('#ggh-' + group.id).classList.toggle('open');
+    el.querySelector('#ggb-' + group.id).classList.toggle('open');
+  };
+  renderMembers(group);
+  return el;
+}
+
+function renderMembers(group) {
+  const c = document.getElementById('gm-' + group.id); if(!c) return;
+  c.innerHTML = '';
+  group.members.forEach((m,mi) => {
+    const row = document.createElement('div');
+    row.className = 'guest-row';
+    row.innerHTML = `
+      <input class="gr-name-in" value="${m.name||''}" placeholder="家庭/姓名"
+        oninput="updateMember('${group.id}',${mi},'name',this.value)">
+      <div class="gr-ctrl">
+        <button onclick="adjMember('${group.id}',${mi},-1)">−</button>
+        <span>${m.count}</span>
+        <button onclick="adjMember('${group.id}',${mi},1)">+</button>
+      </div>
+      <span style="font-size:11px;color:var(--text3)">人</span>
+      <button class="gr-del" onclick="delMember('${group.id}',${mi})">✕</button>`;
+    c.appendChild(row);
+  });
+}
+
+function addMember(gid) {
+  const inp = document.getElementById('gai-' + gid);
+  const g = guestData.find(x=>x.id===gid);
+  g.members.push({name: inp.value.trim(), count:1});
+  inp.value = ''; saveGuests();
+  renderMembers(g); refreshGroupTotal(g); updateGuestStats();
+}
+function adjMember(gid,mi,d) {
+  const g = guestData.find(x=>x.id===gid);
+  g.members[mi].count = Math.max(0, g.members[mi].count+d);
+  saveGuests(); renderMembers(g); refreshGroupTotal(g); updateGuestStats();
+}
+function updateMember(gid,mi,key,val) {
+  const g = guestData.find(x=>x.id===gid);
+  g.members[mi][key] = val; saveGuests(); updateGuestStats();
+}
+function delMember(gid,mi) {
+  const g = guestData.find(x=>x.id===gid);
+  g.members.splice(mi,1); saveGuests();
+  renderMembers(g); refreshGroupTotal(g); updateGuestStats();
+}
+function refreshGroupTotal(group) {
+  const t = group.members.reduce((s,m)=>s+m.count,0);
+  const el = document.querySelector(`#ggh-${group.id} .gg-count`);
+  if(el) el.textContent = t + ' 人';
+}
+function addGuestGroup() {
+  const name = prompt('请输入分组名称：'); if(!name) return;
+  const colors=['#c47b7b','#6a8aaa','#7aaa6a','#9a7aaa','#aa8a6a','#6aaa88'];
+  const g = { id: uid(), name, color: colors[guestData.length%colors.length], members:[] };
+  guestData.push(g); saveGuests();
+  document.getElementById('gg-wrap').appendChild(buildGroupEl(g));
+  updateGuestStats();
+}
+function updateGuestStats() {
+  const total = guestData.reduce((s,g)=>s+g.members.reduce((ss,m)=>ss+m.count,0),0);
+  const tabs = Math.ceil(total/10);
+  document.getElementById('gt').textContent = total;
+  document.getElementById('gtab').textContent = tabs;
+  document.getElementById('gcandy').textContent = Math.ceil(tabs*1.5);
+  document.getElementById('ginv').textContent = guestData.reduce((s,g)=>s+g.members.length,0);
+}
+renderGuests();
+
+// ═══════════════════════════
+//  GIFTS
+// ═══════════════════════════
+let gifts = JSON.parse(localStorage.getItem('wd_gifts2') || '[]');
+function saveGifts() { localStorage.setItem('wd_gifts2', JSON.stringify(gifts)); }
+const AVATAR_COLORS = ['#c47b7b','#6a8aaa','#7aaa6a','#9a7aaa','#aa8a6a','#c9a96e'];
+function avatarColor(name) {
+  let h=0; for(let c of name) h=(h*31+c.charCodeAt(0))%AVATAR_COLORS.length;
+  return AVATAR_COLORS[h];
+}
+function addGift() {
+  const name = document.getElementById('gfname').value.trim();
+  const amt = parseFloat(document.getElementById('gfamt').value)||0;
+  if(!name||!amt) { alert('请填写姓名和金额'); return; }
+  gifts.unshift({ id:Date.now(), name, amount:amt,
+    rel: document.getElementById('gfrel').value,
+    note: document.getElementById('gfnote').value.trim(),
+    time: new Date().toLocaleDateString('zh-CN') });
+  saveGifts();
+  document.getElementById('gfname').value='';
+  document.getElementById('gfamt').value='';
+  document.getElementById('gfnote').value='';
+  renderGifts();
+}
+function delGift(id) { gifts=gifts.filter(g=>g.id!==id); saveGifts(); renderGifts(); }
+function renderGifts() {
+  const list = document.getElementById('gift-list');
+  list.innerHTML = '';
+  gifts.forEach(g => {
+    const c = avatarColor(g.name);
+    const el = document.createElement('div');
+    el.className = 'gift-row';
+    el.innerHTML = `
+      <div class="gr-avatar" style="background:${c}22;color:${c}">${g.name[0]}</div>
+      <div class="gr-info">
+        <div class="gr-person">${g.name}</div>
+        <div class="gr-meta">${g.rel}${g.note?' · '+g.note:''} · ${g.time}</div>
+      </div>
+      <div class="gr-amount">¥${g.amount.toLocaleString()}</div>
+      <button class="gr-del-btn" onclick="delGift(${g.id})">✕</button>`;
+    list.appendChild(el);
+  });
+  updateGiftStats();
+}
+function updateGiftStats() {
+  const total = gifts.reduce((s,g)=>s+g.amount,0);
+  const cnt = gifts.length;
+  document.getElementById('gft').textContent = total.toLocaleString();
+  document.getElementById('gfc').textContent = cnt;
+  document.getElementById('gfa').textContent = cnt ? Math.round(total/cnt).toLocaleString() : 0;
+  document.getElementById('gfm').textContent = cnt ? Math.max(...gifts.map(g=>g.amount)).toLocaleString() : 0;
+  const chart = document.getElementById('gift-chart');
+  const bars = document.getElementById('gift-bars');
+  if(!cnt) { chart.style.display='none'; return; }
+  chart.style.display='block';
+  const byRel={};
+  gifts.forEach(g=>{ byRel[g.rel]=(byRel[g.rel]||0)+g.amount; });
+  const maxV = Math.max(...Object.values(byRel));
+  const relColors={'女方亲戚':'#c47b7b','男方亲戚':'#6a8aaa','女方朋友':'#e8a0a0','男方朋友':'#9ab8d0','同事':'#7aaa6a','其他':'#c9a96e'};
+  bars.innerHTML='';
+  Object.entries(byRel).sort((a,b)=>b[1]-a[1]).forEach(([rel,val])=>{
+    const pct=Math.round(val/maxV*100); const color=relColors[rel]||'#c9a96e';
+    const row=document.createElement('div'); row.className='gift-bar-row';
+    row.innerHTML=`<div class="gbl">${rel}</div><div class="gbt"><div class="gbf" style="width:${pct}%;background:${color}"></div></div><div class="gbv">¥${val.toLocaleString()}</div>`;
+    bars.appendChild(row);
+  });
+}
+renderGifts();
+</script>
+</body>
+</html>
